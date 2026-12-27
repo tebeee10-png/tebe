@@ -6,7 +6,6 @@ import android.os.Bundle;
 import android.graphics.Color;
 import android.view.Gravity;
 import android.widget.*;
-import android.text.InputType;
 
 public class MainActivity extends Activity {
 
@@ -30,12 +29,10 @@ public class MainActivity extends Activity {
 
         business = new EditText(this);
         business.setHint("Jenis bisnis kamu");
-        business.setSingleLine(true);
         layout.addView(business);
 
         product = new EditText(this);
         product.setHint("Nama produk atau jasa");
-        product.setSingleLine(true);
         layout.addView(product);
 
         addButton("BUAT IDE VIDEO", 1);
@@ -74,7 +71,6 @@ public class MainActivity extends Activity {
         Button b = new Button(this);
         b.setText(name);
         layout.addView(b);
-
         b.setOnClickListener(v -> generate(type));
     }
 
@@ -83,21 +79,20 @@ public class MainActivity extends Activity {
         String produk = product.getText().toString();
 
         if (usaha.isEmpty() || produk.isEmpty()) {
-            output.setText("Isi jenis bisnis dan produk terlebih dahulu.");
+            output.setText("Isi jenis bisnis dan produk dahulu.");
             return;
         }
 
-        String result = "";
+        String result;
 
         if (type == 1) {
             result = "IDE VIDEO:\n"
-                + "1. Kenalkan " + produk
-                + " kepada pelanggan.\n"
+                + "1. Kenalkan " + produk + ".\n"
                 + "2. Tampilkan manfaat produk.\n"
-                + "3. Buat video sebelum dan sesudah.\n"
-                + "4. Bagikan testimoni pelanggan.";
+                + "3. Buat video demonstrasi.\n"
+                + "4. Tampilkan testimoni pelanggan.";
         } else if (type == 2) {
-            result = "SKRIP VIDEO:\n"
+            result = "SKRIP VIDEO:\n\n"
                 + "HOOK: Sedang mencari solusi terbaik?\n\n"
                 + "ISI: Kenalkan " + produk
                 + " dari bisnis " + usaha
@@ -105,10 +100,10 @@ public class MainActivity extends Activity {
                 + "CTA: Hubungi kami sekarang!";
         } else {
             result = "STRATEGI KONTEN:\n"
-                + "1. Posting video secara konsisten.\n"
+                + "1. Posting secara konsisten.\n"
                 + "2. Gunakan TikTok dan Instagram.\n"
                 + "3. Tampilkan keunggulan produk.\n"
-                + "4. Gunakan ajakan membeli.\n"
+                + "4. Ajak penonton membeli.\n"
                 + "5. Evaluasi hasil setiap minggu.";
         }
 
